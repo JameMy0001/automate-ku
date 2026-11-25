@@ -1,6 +1,6 @@
 ---
 name: automate-ku
-description: Production-grade automated system for executing KU Mastery (mastery-ku.com) Moodle LMS coursework, interactive H5P modules, SCORM 1.2 pre/post-tests with 100% scores, and feedback surveys via headless SCORM runtime API and native AppleScript/CoreGraphics bridges. Includes single-course and batch multi-course orchestrators, defensive quarantine guards, and deep audit verification tools.
+description: Production-grade automated system for executing KU Mastery (mastery-ku.com) Moodle LMS coursework, interactive H5P modules, SCORM 1.2 pre/post-tests with 100% scores, and feedback surveys via headless SCORM runtime API and native AppleScript/CoreGraphics bridges. Includes single-course and batch multi-course orchestrators, defensive quarantine guards, and deep audit verification tools. For KU Mastery feedback form requests, collects the user's university and 1–5 rating in advance and applies them when the form appears.
 category: "04 - Web & Frontend"
 tags:
   - agent-skill
@@ -14,6 +14,26 @@ tags:
 # KU Mastery LMS Course Automation
 
 Production-grade automation framework for KU Mastery (`mastery-ku.com`), automating Moodle LMS learning flows, H5P interactive lessons, SCORM 1.2 pre/post-tests with 100% precision, and multi-page feedback surveys.
+
+---
+
+## 0. KU Mastery Feedback
+
+ใช้ขั้นตอนนี้เมื่อผู้ใช้ขอให้ AI กรอกแบบประเมิน รวมถึงเมื่อขอล่วงหน้าให้กรอกทันทีที่แบบประเมินปรากฏหลังเรียนจบ ให้ใช้ช่องกรอกและตัวเลือกที่แสดงในหน้าแบบประเมินของรายวิชาที่ผู้ใช้ระบุ
+
+### ก่อนเริ่มงาน
+
+1. ถ้าผู้ใช้ยังไม่ได้ระบุข้อมูลทั้งสองอย่างเลย ให้ถามพร้อมกันว่า “คุณสังกัดมหาวิทยาลัยไหน และต้องการให้คะแนนแบบประเมินเท่าไร (เลือกคะแนนเต็มจำนวน 1–5)?”
+2. ใช้ชื่อมหาวิทยาลัยที่ผู้ใช้ระบุและคะแนนจำนวนเต็ม 1–5 รับทั้งเลขอารบิกและเลขไทย เช่น `๔` หมายถึง `4` ถ้าขาดข้อมูล ข้อมูลคลุมเครือ หรือคะแนนอยู่นอกช่วง ให้ถามเฉพาะข้อที่ต้องแก้และรอคำตอบก่อนเริ่ม หากผู้ใช้แจ้งข้อมูลครบในคำขอแล้ว ให้เริ่มได้เลย
+3. เก็บคำตอบไว้สำหรับงานรอบนี้ เมื่อแบบประเมินปรากฏหรือเปลี่ยนหน้า ให้ใช้ข้อมูลเดิมได้เลย หากผู้ใช้แก้คำตอบ ให้ใช้ค่าล่าสุดและตรวจคำตอบในหน้าที่กรอกไปแล้วก่อนส่ง
+
+### เมื่อแบบประเมินปรากฏ
+
+1. ตรวจชื่อรายวิชาหรือชื่อกิจกรรมให้ตรงกับงาน แล้วอ่านคำถามและตัวเลือกที่แสดงอยู่ในแต่ละหน้า
+2. สำหรับช่องมหาวิทยาลัย ให้กรอกชื่อตามที่ผู้ใช้แจ้ง หากเป็นรายการตัวเลือก ให้เลือกชื่อหรือชื่อย่อที่ระบุสถาบันเดียวกันได้ชัดเจน ถ้ามีตัวเลือก “อื่น ๆ” พร้อมช่องระบุชื่อ และมหาวิทยาลัยของผู้ใช้ไม่มีในรายการ ให้ใช้ช่องนั้น ถ้าจับคู่ไม่ได้แน่ชัด ให้ถามผู้ใช้
+3. ใส่คะแนนที่ผู้ใช้เลือกในแต่ละข้อที่ใช้มาตรา 1–5 เดียวกัน ให้จับคู่กับตัวเลขที่แสดงหรือคำอธิบายของมาตราที่ฟอร์มระบุ ถ้าฟอร์มแสดงเฉพาะป้ายกำกับมาตราภาษาไทยครบห้าระดับ ให้จับคู่ `1 = น้อยที่สุด`, `2 = น้อย`, `3 = ปานกลาง`, `4 = มาก`, `5 = มากที่สุด` ตามความหมาย แม้ลำดับตัวเลือกจะกลับด้าน หากฟอร์มใช้มาตราอื่นหรือจับคู่คะแนนจากป้ายกำกับไม่ได้ ให้ถามผู้ใช้ก่อนเลือก
+4. คงคำตอบของข้ออื่นที่ผู้ใช้กรอกไว้ หากพบคำถามบังคับที่ยังไม่มีคำตอบ เช่น ข้อคิดเห็นหรือข้อมูลสังกัดอื่น ให้ถามผู้ใช้เฉพาะข้อนั้น ตรวจชื่อมหาวิทยาลัยและคะแนนที่เลือกในแต่ละหน้าก่อนใช้ปุ่มถัดไปของฟอร์ม
+5. หากผู้ใช้ขอให้ส่งแบบประเมินด้วย ให้ตรวจคำตอบก่อนกดส่งและรายงานว่าส่งสำเร็จเมื่อหน้าเว็บยืนยันแล้ว หากผู้ใช้ขอเพียงให้กรอก ให้หยุดที่หน้าพร้อมส่งและแจ้งว่ากรอกอะไรไว้
 
 ---
 
@@ -80,11 +100,9 @@ The system operates directly on the user's running Google Chrome browser without
   - `cmi.core.session_time` -> `00:04:30`
 - Calls `LMSCommit("")` and `LMSFinish("")` to ensure instantaneous grade synchronization with Moodle's Gradebook (Grade A / 100%).
 
-### 1.3 Moodle Feedback Solver (`scripts/complete_feedback.py`)
-- Automatically detects and populates multi-page survey forms (`mod/feedback/complete.php`).
-- Selects top numeric satisfaction ratings (e.g. 5, มากที่สุด, เหมาะสมมาก) for radio buttons and `<select>` dropdowns.
-- Fills required text inputs and textareas with standard constructive feedback.
-- Handles pagination (`gonextpage`) and final form submission (`savevalues`).
+### 1.3 Moodle Feedback
+- Use [KU Mastery Feedback](#0-ku-mastery-feedback) for user-supplied answers in multi-page Moodle feedback forms (`mod/feedback/complete.php`).
+- The legacy `scripts/complete_feedback.py` uses hard-coded answers. Use the browser form controls for the workflow in this skill section.
 
 ### 1.4 Single & Batch Course Orchestrators (`scripts/auto_complete_course.py`, `scripts/run_all_remaining.py`)
 - Dynamically discovers course sections (Lessons, Pre-test, Post-test, Feedback) via Section Counter introspection.
