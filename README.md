@@ -31,6 +31,7 @@ automate-ku/
 ├── requirements.txt             # Python dependencies
 ├── LICENSE                      # MIT License
 └── scripts/
+    ├── automate_ku_console.js   # Standalone In-Browser Console Automation (Zero-dependency, 1-Click)
     ├── chrome_helper.py         # AppleScript bridge for Chrome DOM and JS execution
     ├── complete_scorm.py        # Headless SCORM 1.2 runtime API injector
     ├── complete_feedback.py     # Multi-page feedback questionnaire solver
@@ -54,7 +55,18 @@ automate-ku/
 
 ## Quickstart
 
-### 1. Install Dependencies
+### Method 1: Standalone In-Browser Console Automation (Recommended & Cross-Platform)
+Works on any operating system (Windows, Mac, Linux) and any modern browser (Chrome, Edge, Brave, Safari):
+1. Log in to your account on [https://mastery-ku.com](https://mastery-ku.com).
+2. Open Developer Tools Console:
+   - **Windows / Linux**: Press `F12` or `Ctrl + Shift + I` -> click **Console**.
+   - **macOS**: Press `Cmd + Option + I` -> click **Console**.
+3. Copy the entire contents of [scripts/automate_ku_console.js](scripts/automate_ku_console.js), paste into the Console, and press **Enter**.
+4. The floating HUD widget will appear on the bottom-right of the screen and automatically process all 14 courses end-to-end with 100% scores.
+
+---
+
+### Method 2: Python / AppleScript Automation (macOS CLI)
 ```bash
 pip install -r requirements.txt
 ```
